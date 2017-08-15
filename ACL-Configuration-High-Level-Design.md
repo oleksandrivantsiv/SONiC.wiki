@@ -24,7 +24,7 @@ Requirement| Implementation Phase |Release date | Comment |
 -----------|----------------------|-------------|---------|
 ACL full update | Phase 0 | Sep 11
 ACL incremental update | Phase 1 | Sep 15
-LAG/VLAN interface binds | Phase 2 | | Requirements should be clarified. Additional design session required.
+LAG/VLAN interface binds | Phase 2 | Sep 25 | Requirements should be clarified. Additional design session required.
 ACL rule and binding dynamic configuration through CLI | Phase 3
 # 3 Modules Design
 ## 3.1 Phase 0 and 1
