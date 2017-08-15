@@ -21,13 +21,21 @@ TODO: Image
 TODO
 # 2 Subsystem Requirements Overview
 TODO: Reference to page with requirements
-# 2.1 
+# 2.1 Requirements implementation schedule
+Requirement| Implementation Phase |Comment
+-----------|----------------------|-------
+ACL full update | Phase 0
+ACL incremental update | Phase 1
+LAG/VLAN interface binds | Phase 2
+ACL rule and binding dynamic configuration through CLI | Phase 3
 # 3 Modules Design
 ## 3.1 Phase 0
 ### 3.1.1 Modules that need to be modified or added
 #### 3.1.1.1 Config DB
+ACL configuration should be move into Config DB. Orchagent should subscribe to Config DB instead of APP BD. All ACL configuration will be removed from APP DB.
 ##### 3.1.1.1.1 Config DB schema
 ###### 3.1.1.1.1.1 ACL_TABLE
+Schema is the same as it was in APP DB. 
 ```
 key           = ACL_TABLE:name          ; acl_table_name must be unique
 ;field        = value
@@ -37,12 +45,12 @@ type          = "mirror"/"l3"           ; type of acl table, every type of
                                         ; specific set of match and actions.
 ports         = [0-max_ports]*port_name ; the ports to which this ACL
                                         ; table is applied, can be emtry
-                                        ; value annotations. Supports phisycal port, 
-                                        ; port channels and VLAN interfaces. 
+                                        ; value annotations. Supports phisycal port.
 port_name     = 1*64VCHAR               ; name of the port, must be unique
 max_ports     = 1*5DIGIT                ; number of ports supported on the chip
 ```
 ###### 3.1.1.1.1.2 MIRROR_SESSION
+Schema is the same as it was in APP DB. Table name changed from PORT_MIRROR_TABLE to MIRROR_SESSION.
 ```
 key       = MIRROR_SESSION:mirror_session_name    ; mirror_session_name is      
                                                   ; unique session 
@@ -58,8 +66,9 @@ queue     = <uint8_t>           ; Optional. Session output queue
 ```
 If optional value is not specified it will be filled with platform dependent default.
 ###### 3.1.1.1.1.3 ACL_RULE
+Schema is the same as it was in APP DB. Table name changed from ACL_RULE_TABLE to ACL_RULE.
 ```
-key: ACL_RULE_TABLE:table_name:rule_name   ; key of the rule entry in the table,
+key: ACL_RULE:table_name:rule_name   ; key of the rule entry in the table,
                                            ; seq is the order of the rules
                                            ; when the packet is filtered by the
                                            ; ACL "policy_name".
@@ -129,7 +138,17 @@ dec-octet   = DIGIT                     ; 0-9
                 / "2" %x30-34 DIGIT     ; 200-249
 ```
 #### 3.1.1.2 Config DB client
+To provide a possiblility to implement schema validation functionality and single way to access Config DB python module should be implemented. Module will contain API needed to access Config DB and API for table schema description. This module will be loaded by any application that wants to access Config DB.
+#### 3.1.1.2.1 API 
+TODO
 #### 3.1.1.3 SWSS
+#### 3.1.1.3 Config engine
+#### 3.1.1.3.1 Orchagent
+Orchagent should subscribe to Config DB instead of APP DB. As far as DB schema remains the same only the following changes should be performed:
+- Add Config DB connector to OrchDaemon.
+- Pass Config DB connector to AclOrch and EverflowOrch classes.
+- Rename ACL_RULE_TABLE to ACL_RULE.
+- Rename PORT_MIRROR_TABLE to MIRROR_SESSION.
 #### 3.1.1.4 Minigraph parser
 #### 3.1.1.5 ACL loader
 #### 3.1.1.6 CLI
