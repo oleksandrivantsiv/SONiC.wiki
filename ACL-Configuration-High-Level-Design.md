@@ -171,6 +171,8 @@ Commands:
 ```
 # 4 Flows
 ## 4.1 Create ACL table/Mirror session from minigraph
-![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/init.png)
+![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/minigrapth_parser.png)
 ## 4.2 Install ACL rules
+![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/acl_loader_install.png)
 ## 4.3 Update ACL rules
+![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/acl_loader_update.png)
