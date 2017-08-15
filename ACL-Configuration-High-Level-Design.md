@@ -143,14 +143,14 @@ Orchagent should subscribe to Config DB instead of APP DB. As far as DB schema r
 - Pass Config DB connector to AclOrch and EverflowOrch classes.
 - Rename ACL_RULE_TABLE to ACL_RULE.
 - Rename PORT_MIRROR_TABLE to MIRROR_SESSION.
+- “src_ip”, “gre_type”, “dscp”, "ttl", and “queue” fields in MIRROR_SESSION table will become optional. If fields are not 
+specified in Config DB orchagent will fill them with platform dependent default values.
 #### 3.1.1.4 Minigraph parser
 Minigraph parser should be extended to convert configuration from the minigraph to Config DB schema and write it directly to Config DB.
-##### 3.1.1.4.1 Minigraph configuration example (input configuration)
-TODO
-##### 3.1.1.4.2 Config DB configuration example (output configuration)
-TODO
 #### 3.1.1.5 ACL loader
 ACL Loader is a tool that loads ACL rules from ACL Definition File, and translate them into ConfigDB schema. It will then write them into config DB after clear corresponding ACL tables, or compared them to the current value in config DB and do addition, deletion and modification correspondingly. In either scenario, it can be assumed that ACL table and mirror session have already been set up in config DB, and rules that don’t match any existing table could be ignored.
+
+ACL loader utility will be implemented based on translate_acl. translate_acl utility will be removed.
 #### 3.1.1.5.1 ACL loader interface
 ```
 acl-loader
