@@ -22,14 +22,14 @@ TODO
 # 2 Subsystem Requirements Overview
 TODO: Reference to page with requirements
 # 2.1 Requirements implementation schedule
-Requirement| Implementation Phase |Comment
------------|----------------------|-------
-ACL full update | Phase 0
-ACL incremental update | Phase 1
-LAG/VLAN interface binds | Phase 2
+Requirement| Implementation Phase |Release date | Comment |
+-----------|----------------------|-------------|---------|
+ACL full update | Phase 0 | Sep 11
+ACL incremental update | Phase 1 | Sep 15
+LAG/VLAN interface binds | Phase 2 | | Requirements should be clarified. Additional design session required.
 ACL rule and binding dynamic configuration through CLI | Phase 3
 # 3 Modules Design
-## 3.1 Phase 0
+## 3.1 Phase 0 and 1
 ### 3.1.1 Modules that need to be modified or added
 #### 3.1.1.1 Config DB
 ACL configuration should be move into Config DB. Orchagent should subscribe to Config DB instead of APP BD. All ACL configuration will be removed from APP DB.
@@ -137,12 +137,8 @@ dec-octet   = DIGIT                     ; 0-9
                 / "1" 2DIGIT            ; 100-199
                 / "2" %x30-34 DIGIT     ; 200-249
 ```
-#### 3.1.1.2 Config DB client
-To provide a possiblility to implement schema validation functionality and single way to access Config DB python module should be implemented. Module will contain API needed to access Config DB and API for table schema description. This module will be loaded by any application that wants to access Config DB.
-#### 3.1.1.2.1 API 
-TODO
+
 #### 3.1.1.3 SWSS
-#### 3.1.1.3 Config engine
 #### 3.1.1.3.1 Orchagent
 Orchagent should subscribe to Config DB instead of APP DB. As far as DB schema remains the same only the following changes should be performed:
 - Add Config DB connector to OrchDaemon.
@@ -150,6 +146,28 @@ Orchagent should subscribe to Config DB instead of APP DB. As far as DB schema r
 - Rename ACL_RULE_TABLE to ACL_RULE.
 - Rename PORT_MIRROR_TABLE to MIRROR_SESSION.
 #### 3.1.1.4 Minigraph parser
+Minigraph parser should be extended to convert configuration from the minigraph to Config DB schema and write it directly to Config DB.
+##### 3.1.1.4.1 Minigraph configuration example (input configuration)
+TODO
+##### 3.1.1.4.2 Config DB configuration example (output configuration)
+TODO
 #### 3.1.1.5 ACL loader
-#### 3.1.1.6 CLI
+ACL Loader is a tool that loads ACL rules from ACL Definition File, and translate them into ConfigDB schema. It will then write them into config DB after clear corresponding ACL tables, or compared them to the current value in config DB and do addition, deletion and modification correspondingly. In either scenario, it can be assumed that ACL table and mirror session have already been set up in config DB, and rules that don’t match any existing table could be ignored.
+#### 3.1.1.5.1 ACL loader interface
+```
+acl-loader
+Usage: acl-loader [OPTIONS] COMMAND [ARGS]...
+
+  Unitty to operate with ACL rule
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+  show            Print existing ACL rules.
+  install <file>  Install new ACL rules from file. This command will remove all existing ACL rules.
+  update <file>   Update ACL rules. This command will compare ACL rules from given file with existing and do corresponding 
+                  addition, deletion or modification.
+  remove-all      Remove all existing ACL rules.
+```
 
