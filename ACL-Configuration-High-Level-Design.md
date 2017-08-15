@@ -42,8 +42,8 @@ type          = "mirror"/"l3"           ; type of acl table, every type of
                                         ; table defines the match/action a
                                         ; specific set of match and actions.
 ports         = [0-max_ports]*port_name ; the ports to which this ACL
-                                        ; table is applied, can be emtry
-                                        ; value annotations. Supports phisycal port.
+                                        ; table is applied, can be empty
+                                        ; value annotations. Supports physical port.
 port_name     = 1*64VCHAR               ; name of the port, must be unique
 max_ports     = 1*5DIGIT                ; number of ports supported on the chip
 ```
@@ -143,8 +143,7 @@ Orchagent should subscribe to Config DB instead of APP DB. As far as DB schema r
 - Pass Config DB connector to AclOrch and EverflowOrch classes.
 - Rename ACL_RULE_TABLE to ACL_RULE.
 - Rename PORT_MIRROR_TABLE to MIRROR_SESSION.
-- “src_ip”, “gre_type”, “dscp”, "ttl", and “queue” fields in MIRROR_SESSION table will become optional. If fields are not 
-specified in Config DB orchagent will fill them with platform dependent default values.
+- “src_ip”, “gre_type”, “dscp”, "ttl", and “queue” fields in MIRROR_SESSION table will become optional. If fields are not specified in Config DB orchagent will fill them with platform dependent default values.
 #### 3.1.1.4 Minigraph parser
 Minigraph parser should be extended to convert configuration from the minigraph to Config DB schema and write it directly to Config DB.
 #### 3.1.1.5 ACL loader
@@ -156,7 +155,7 @@ ACL loader utility will be implemented based on translate_acl. translate_acl uti
 acl-loader
 Usage: acl-loader [OPTIONS] COMMAND [ARGS]...
 
-  Unitty to operate with ACL rule
+  Utility to operate with ACL rule
 
 Options:
   --help  Show this message and exit.
