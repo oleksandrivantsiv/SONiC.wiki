@@ -16,9 +16,7 @@ This document provides general information about the ACL configuration implement
 This document describes the high-level design of the ACL configuration.
 ## 1.1 System Chart
 Following diagram describes a top level overview of the SONiC ACL configuration components:
-TODO: Image
-## 1.2 Modules description
-TODO
+https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/system_chart.png
 # 2 Subsystem Requirements Overview
 TODO: Reference to page with requirements
 # 2.1 Requirements implementation schedule
