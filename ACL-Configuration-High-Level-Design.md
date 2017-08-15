@@ -168,6 +168,9 @@ Commands:
   install <file>  Install new ACL rules from file. This command will remove all existing ACL rules.
   update <file>   Update ACL rules. This command will compare ACL rules from given file with existing and do corresponding 
                   addition, deletion or modification.
-  remove-all      Remove all existing ACL rules.
 ```
-
+# 4 Flows
+## 4.1 Create ACL table/Mirror session from minigraph
+![](https://github.com/Azure/SONiC/blob/gh-pages/images/everflow_hld/init.png)
+## 4.2 Install ACL rules
+## 4.3 Update ACL rules
