@@ -33,108 +33,21 @@ ACL rule and binding dynamic configuration through CLI | Phase 3
 ACL configuration should be move into Config DB. Orchagent should subscribe to Config DB instead of APP BD. All ACL configuration will be removed from APP DB.
 ##### 3.1.1.1.1 Config DB schema
 ###### 3.1.1.1.1.1 ACL_TABLE
-Schema is the same as it was in APP DB. 
-```
-key           = ACL_TABLE:name          ; acl_table_name must be unique
-;field        = value
-policy_desc   = 1*255VCHAR              ; name of the ACL policy table description
-type          = "mirror"/"l3"           ; type of acl table, every type of
-                                        ; table defines the match/action a
-                                        ; specific set of match and actions.
-ports         = [0-max_ports]*port_name ; the ports to which this ACL
-                                        ; table is applied, can be empty
-                                        ; value annotations. Supports physical port.
-port_name     = 1*64VCHAR               ; name of the port, must be unique
-max_ports     = 1*5DIGIT                ; number of ports supported on the chip
-```
+Schema is the same as it was in APP DB. Schema can found here:
+
+https://github.com/Azure/SONiC/wiki/ACL-High-Level-Design#31211-acl-tables-table
 ###### 3.1.1.1.1.2 MIRROR_SESSION
 Schema is the same as it was in APP DB. Table name changed from PORT_MIRROR_TABLE to MIRROR_SESSION.
-```
-key       = MIRROR_SESSION:mirror_session_name    ; mirror_session_name is      
-                                                  ; unique session 
-                                                  ; identifier
-; field   = value
-status    = "active/inactive"   ; Session state.
-src_ip    = <ip_addr>           ; Optional. Session souce IP address                    
-dst_ip    = <ip_addr>           ; Session destination IP address
-gre_type  = <uint16_t>          ; Optional. Session GRE protocol type
-dscp      = <uint8_t>           ; Optional. Session DSCP
-ttl       = <uint8_t>           ; Session TTL
-queue     = <uint8_t>           ; Optional. Session output queue
-```
-If optional value is not specified it will be filled with platform dependent default.
+“src_ip”, “gre_type”, “dscp”, and “queue” fields in MIRROR_SESSION_TABLE will become optional. If optional value is not specified it will be filled by orchagent with platform dependent default.
+Schema can found here:
+
+https://github.com/Azure/SONiC/wiki/Everflow-High-Level-Design#3121-app-db-schema-reference
+
 ###### 3.1.1.1.1.3 ACL_RULE
 Schema is the same as it was in APP DB. Table name changed from ACL_RULE_TABLE to ACL_RULE.
-```
-key: ACL_RULE:table_name:rule_name   ; key of the rule entry in the table,
-                                           ; seq is the order of the rules
-                                           ; when the packet is filtered by the
-                                           ; ACL "policy_name".
-                                           ; A rule is always assocaited with a
-                                           ; policy.
 
-;field        = value
-priority      = 1*3DIGIT                   ; rule priority. Valid values range
-                                           ; could be platform dependent
+https://github.com/Azure/SONiC/wiki/ACL-High-Level-Design#31212-acl-rules-table
 
-packet_action = "forward"/"drop"/"mirror"  ; action when the fields are
-                                           ; matched (mirror action only
-                                           ; available to mirror acl table
-                                           ; type)
-
-mirror_action = 1*255VCHAR                 ; refer to the mirror session
-                                           ; (only available to mirror acl
-                                           ; table type)
-
-ether_type    = h16                        ; Ethernet type field
-
-ip_type       = ip_types                   ; options of the l2_protocol_type
-                                           ; field. Only v4 is support for
-                                           ; this stage.
-
-ip_protocol   = h8                         ; options of the l3_protocol_type field
-
-src_ip        = ipv4_prefix                ; options of the source ipv4
-                                           ; address (and mask) field
-
-dst_ip        = ipv4_prefix                ; options of the destination ipv4
-                                           ; address (and mask) field
-
-l4_src_port   = port_num                   ; source L4 port or the
-l4_dst_port   = port_num                   ; destination L4 port
-
-l4_src_port_range = port_num_L-port_num_H  ; source ports range of L4 ports field
-l4_dst_port_range = port_num_L-port_num_H  ; destination ports range of L4 ports field
-
-tcp_flags     = h8/h8                      ; TCP flags field and mask
-dscp          = h8                         ; DSCP field (only available for mirror
-                                           ; table type)
-
-;value annotations
-ip_types = any | ip | ipv4 | ipv4any | non_ipv4 | ipv6any | non_ipv6
-port_num      = 1*5DIGIT   ; a number between 0 and 65535
-port_num_L    = 1*5DIGIT   ; a number between 0 and 65535,
-                           ; port_num_L < port_num_H
-port_num_H    = 1*5DIGIT   ; a number between 0 and 65535,
-                           ; port_num_L < port_num_H
-ipv6_prefix   =                 6( h16 ":" ) ls32
-   /                       "::" 5( h16 ":" ) ls32
-   / [               h16 ] "::" 4( h16 ":" ) ls32
-   / [ *1( h16 ":" ) h16 ] "::" 3( h16 ":" ) ls32
-   / [ *2( h16 ":" ) h16 ] "::" 2( h16 ":" ) ls32
-   / [ *3( h16 ":" ) h16 ] "::"    h16 ":"   ls32
-   / [ *4( h16 ":" ) h16 ] "::"              ls32
-   / [ *5( h16 ":" ) h16 ] "::"              h16
-   / [ *6( h16 ":" ) h16 ] "::"
-h8          = 1*2HEXDIG
-h16         = 1*4HEXDIG
-ls32        = ( h16 ":" h16 ) / IPv4address
-ipv4_prefix = dec-octet "." dec-octet "." dec-octet "." dec-octet “/” %d1-32
-dec-octet   = DIGIT                     ; 0-9
-                / %x31-39 DIGIT         ; 10-99
-                / "1" 2DIGIT            ; 100-199
-                / "2" %x30-34 DIGIT     ; 200-249
-```
 
 #### 3.1.1.3 SWSS
 #### 3.1.1.3.1 Orchagent
