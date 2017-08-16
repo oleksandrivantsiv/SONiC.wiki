@@ -22,9 +22,9 @@ TODO: Reference to page with requirements
 # 2.1 Requirements implementation schedule
 Requirement| Implementation Phase |Release date | Comment |
 -----------|----------------------|-------------|---------|
-ACL full update | Phase 0 | Sep 11
-ACL incremental update | Phase 1 | Sep 15
-LAG/VLAN interface binds | Phase 2 | Sep 25 | Requirements should be clarified. Additional design session required.
+ACL full update | Phase 0 | 09.2017
+ACL incremental update | Phase 1 | 09.2017
+LAG/VLAN interface binds | Phase 2 | 10.2017 | Requirements should be clarified. Additional design session required.
 ACL rule and binding dynamic configuration through CLI | Phase 3
 # 3 Modules Design
 ## 3.1 Phase 0 and 1
