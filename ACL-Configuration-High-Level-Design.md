@@ -79,6 +79,21 @@ Commands:
   update <file>   Update ACL rules. This command will compare ACL rules from given file with existing and do corresponding 
                   addition, deletion or modification.
 ```
+#### 3.1.1.5 Show command
+Show command will be extended. The following commands will be added:
+```
+Usage: show [OPTIONS] COMMAND [ARGS]...
+
+  SONiC command line - 'show' command
+
+Options:
+  -h, ?, --help  Show this message and exit.
+
+Commands:
+...
+acl table     Show ACL table entries
+acl rule      Show ACL rules information
+```
 # 4 Flows
 ## 4.1 Create ACL table/Mirror session from minigraph
 ![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/minigrapth_parser.png)
