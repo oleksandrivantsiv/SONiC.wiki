@@ -18,7 +18,7 @@ This document describes the high-level design of the ACL configuration.
 Following diagram describes a top level overview of the SONiC ACL configuration components:
 ![](https://github.com/oleksandrivantsiv/SONiC/blob/gh-pages/images/acl_conf_hld/system_chart.png)
 # 2 Subsystem Requirements Overview
-TODO: Reference to page with requirements
+https://github.com/Azure/SONiC/wiki/ACL-Configuration-Requirement-Description
 # 2.1 Requirements implementation schedule
 Requirement| Implementation Phase |Release date | Comment |
 -----------|----------------------|-------------|---------|
@@ -74,10 +74,12 @@ Options:
   --help  Show this message and exit.
 
 Commands:
-  show            Print existing ACL rules.
-  install <file>  Install new ACL rules from file. This command will remove all existing ACL rules.
-  update <file>   Update ACL rules. This command will compare ACL rules from given file with existing and do corresponding 
-                  addition, deletion or modification.
+  show table [<id>]           Print existing ACL tables.
+  show session [<id>]         Print existing everflow sessions.
+  show rule [<id>]            Print existing ACL rules.
+  update full <file>          Install new ACL rules from file. This command will remove all existing ACL rules.
+  update incremental <file>   Update ACL rules. This command will compare ACL rules from given file with existing and do 
+                              corresponding addition, deletion or modification.
 ```
 #### 3.1.1.5 Show command
 Show command will be extended. The following commands will be added:
@@ -91,8 +93,26 @@ Options:
 
 Commands:
 ...
-acl table     Show ACL table entries
-acl rule      Show ACL rules information
+acl table [<id>]           Print existing ACL tables.
+session [<id>]             Print existing everflow 
+acl rule [<id>]            Print existing ACL rules.
+```
+#### 3.1.1.6 Config command
+Config command will be extended. The following commands will be added:
+```
+config
+Usage: config [OPTIONS] COMMAND [ARGS]...
+
+  SONiC command line - 'config' command
+
+Options:
+  --help  Show this message and exit.
+
+Commands:
+...
+  acl update full <file>          Install new ACL rules from file. This command will remove all existing ACL rules.
+  acl update incremental <file>   Update ACL rules. This command will compare ACL rules from given file with existing and 
+                                  do corresponding addition, deletion or modification.
 ```
 # 4 Flows
 ## 4.1 Create ACL table/Mirror session from minigraph
