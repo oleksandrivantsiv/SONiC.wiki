@@ -30,7 +30,7 @@ ACL rule and binding dynamic configuration through CLI | Phase 3
 ## 3.1 Phase 0 and 1
 ### 3.1.1 Modules that need to be modified or added
 #### 3.1.1.1 Config DB
-ACL configuration should be moved into Config DB. Orchagent should additionally subscribe to Config DB. All ACL and mirroring configuration will be removed from APP DB. Mirror session state will remain in APP DB. Flows related to changing mirror session state will remain the same.
+ACL and session configuration should be moved into Config DB. Orchagent should additionally subscribe to Config DB. All ACL and session configuration will be removed from APP DB. Mirror session state will remain in APP DB. Flows related to changing mirror session state will remain the same.
 ##### 3.1.1.1.1 Config DB schema
 ###### 3.1.1.1.1.1 ACL_TABLE
 Schema is the same as it was in APP DB. Schema can found here:
